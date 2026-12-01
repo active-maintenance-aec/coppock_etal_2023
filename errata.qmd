@@ -54,6 +54,12 @@ fc_est <- ft_val("treatmentfactcheck", "estimate")
 mi_est <- ft_val("treatmentcontrol", "estimate")
 f2 <- function(x) sprintf("%.2f", x)
 
+# Entry 4's party claim and its belief-to-attitude ratios, from the same fits.
+ft_party <- read_csv(here::here("maintained", "output", "figure_6_ft_targets_meta.csv"),
+                     show_col_types = FALSE) |>
+  filter(lucid_pid_3 %in% c("Democrat", "Independent"))
+stopifnot(nrow(ft_party) == 4, all(abs(ft_party$estimate) > 1))
+
 main_claims <- read_csv(here::here("maintained", "output", "text_main_claims.csv"),
                         show_col_types = FALSE)
 
@@ -65,6 +71,11 @@ main <- function(label) {
 
 persist_w2 <- main("Pooled Wave 2 to Wave 1 ratio, covariate adjusted")
 persist_w3 <- main("Pooled Wave 3 to Wave 1 ratio, covariate adjusted")
+
+belief_fc <- abs(as.numeric(main("Meta-analytic correction effect, covariate adjusted")))
+belief_mi <- as.numeric(main("Meta-analytic misinformation effect, covariate adjusted"))
+ratio_fc <- round(belief_fc / abs(fc_est))
+ratio_mi <- round(belief_mi / abs(mi_est))
 
 # Entry 3's Wave 3 claim, which is a claim about detection and not only about magnitude. The
 # six three-wave experiments are read out of the reproduction's own formatted cells, so how
@@ -259,15 +270,15 @@ entries <- tribble(
     "\n\n",
     "Over time, the effects [[attenuate, but they remain detectable. The effects of fact-checks persisted at 66 per cent the original magnitude after one week and at 50 per cent after more than two weeks]]."),
   str_c(
-    str_glue("We show that [[{persist_w2} per cent]] of the initial effect of fact-checks on factual beliefs is still detectable one week after initial [[exposure. More than two weeks after exposure the estimate is {persist_w3} per cent, which this study cannot distinguish from zero]]."),
+    str_glue("We show that [[{persist_w2} per cent]] of the initial effect of fact-checks on factual beliefs is still detectable one week after initial [[exposure. More than two weeks after exposure the estimate is {persist_w3} per cent and no longer statistically significant]]."),
     "\n\n",
     str_glue("The effects of fact-checks observed immediately after treatment dissipate somewhat from Wave 1 to Wave 2, on average, at [[{persist_w2} per cent]] of the initial magnitude."),
     "\n\n",
-    str_glue("On average, the effect in Wave 3 is [[{persist_w3} per cent the magnitude of the original effect, though neither that share nor the pooled Wave 3 effect itself is distinguishable from zero, and only {number_word(w3_sig)} of the {number_word(w3_n)} issues has a Wave 3 effect that is]]."),
+    str_glue("On average, the effect in Wave 3 is [[{persist_w3} per cent the magnitude of the original effect, but neither this ratio nor the average Wave 3 effect can be distinguished from zero. Only {number_word(w3_sig)} of the {number_word(w3_n)} issues shows a detectable effect at Wave 3]]."),
     "\n\n",
     str_glue("Over time, the effects [[attenuate. They remain detectable one week after exposure, at {persist_w2} per cent of the original magnitude. The Wave 3 estimate, more than two weeks after exposure, is {persist_w3} per cent of the original magnitude and is not distinguishable from zero]].")),
   str_glue(
-    "THIS ENTRY CHANGES A CONCLUSION OF THE ARTICLE, and it is the only one that does. The ",
+    "THIS ENTRY CHANGES A CONCLUSION OF THE ARTICLE. The ",
     "article reports that the effects of fact-checks remain detectable more than two weeks ",
     "after exposure. These data cannot show that they do. The pooled Wave 3 effect is {w3_pooled} and ",
     "the share of the Wave 1 effect it represents is {w3_ratio_pooled}; neither is ",
@@ -297,20 +308,54 @@ entries <- tribble(
   str_c(persist_w2, ";", persist_w3, ";", persist_w2, ";", persist_w3, ";", persist_w2, ";", persist_w3),
   4, "quantity", "pipeline", "full",
   "The attitude effects are attenuated by a filter that does not filter",
-  "pp. 1329 and 1338",
+  "abstract and pp. 1329, 1336, 1338, and 1339",
   # str_c, not paste: paste's separator puts a space on either side of the block
   # break, and a block that begins or ends with one does not match the published
   # page. See the whitespace check below the tribble.
+  # Blocks follow the corrigendum sent to BJPS on 2026-11-30, in page order. The
+  # p. 1329 sentence is split at its italic "and", so neither block spans it.
   str_c(
+    "effects on attitudes are [[minuscule]]",
+    "\n\n",
+    "have [[very small]] effects on attitudes toward politicians and political organizations",
+    "\n\n",
     "the effects of fact-checks and misinformation on subsequent attitudes are ",
     "[[smaller than one-quarter of a point]]",
     "\n\n",
-    "each [[smaller than half a point]]"),
-  str_glue(
-    "the effects of fact-checks and misinformation on subsequent attitudes are ",
-    "[[{f2(fc_est)} of a point and {f2(abs(mi_est))} of a point respectively]]",
+    "both fact-checks and misinformation had [[extremely limited influence]] on related attitudes",
     "\n\n",
-    "[[{f2(mi_est)} and {f2(fc_est)} points]]"),
+    "each [[smaller than half a point]]",
+    "\n\n",
+    "[[While the effects were]] in the expected direction, with fact-checks making respondents ",
+    "more positive and misinformation more negative, [[the effects were very small]]",
+    "\n\n",
+    "even as corrections [[durably improve]] accuracy, they [[have, at best, minor]] effects ",
+    "on downstream political attitudes",
+    "\n\n",
+    "the effect of misinformation on related attitudes is [[tiny]]",
+    "\n\n",
+    "The effects of misinformation and corrections on attitudes were [[negligible]]"),
+  str_glue(
+    "effects on attitudes are [[small]]",
+    "\n\n",
+    "have [[small]] effects on attitudes toward politicians and political organizations",
+    "\n\n",
+    "the effects of fact-checks and misinformation on subsequent attitudes are ",
+    "[[{f2(fc_est)} of a point and {f2(mi_est)} of a point respectively]]",
+    "\n\n",
+    "both fact-checks and misinformation had [[small effects]] on related attitudes",
+    "\n\n",
+    "[[{f2(mi_est)} and {f2(fc_est)} points]]",
+    "\n\n",
+    "[[The effects were]] in the expected direction, with fact-checks making respondents ",
+    "more positive and misinformation more negative, [[and they were small]]",
+    "\n\n",
+    "even as corrections [[improve]] accuracy, they [[have small]] effects ",
+    "on downstream political attitudes",
+    "\n\n",
+    "the effect of misinformation on related attitudes is [[small]]",
+    "\n\n",
+    "The effects of misinformation and corrections on attitudes were [[small]]"),
   str_glue(
     "Both sentences describe the pooled effects on the feeling thermometers of the people ",
     "and institutions the claims are about. The deposit's loop over those targets subsets ",
@@ -330,10 +375,18 @@ entries <- tribble(
     "Porter in June 2026 recomputed these from the deposited data and reached the same two ",
     "figures to three decimal places.",
     "\n\n",
-    "The article's qualitative claim survives and its magnitude does not. Facts still move ",
-    "beliefs far more than they move attitudes, by a factor of roughly thirteen rather than ",
-    "the fifty-five the published figures imply. This is the only entry in this note that ",
-    "changes a reported effect rather than a misprint."),
+    "The article described these effects as \"minuscule\", \"extremely limited\", \"tiny\", ",
+    "and \"negligible\". Those descriptions were too strong, and the sentences above replace ",
+    "them. The corrected effects are small, not negligible: the pooled estimates are under ",
+    "one point, but the estimates among Democrats and independents exceed one point in ",
+    "magnitude. The effects remain much larger on beliefs than on attitudes. The pooled ",
+    "effect of fact-checks on beliefs ({sprintf('%.1f', belief_fc)} points) is about ",
+    "{number_word(ratio_fc)} times their effect on attitudes, and the pooled effect of ",
+    "misinformation on beliefs ({sprintf('%.1f', belief_mi)} points) is about ",
+    "{number_word(ratio_mi)} times its effect on attitudes.",
+    "\n\n",
+    "Figure 6 plots the same fits and printed -0.19 and 0.18 as its pooled averages. Every ",
+    "point and average in the figure changes, overall and by party."),
   "art_intro_attitudes_quarter;res_attitudes_half",
   str_c(as.integer(max(abs(c(fc_est, mi_est))) < 0.25), ";", as.integer(max(abs(c(fc_est, mi_est))) < 0.5)),
   5, "float", "pipeline", "full",
@@ -736,11 +789,13 @@ emit <- function(n, lead = "") {
 ```
 
 `r str_glue("{str_to_sentence(number_word(nrow(entries)))} corrections to *British Journal of Political Science* article 10.1017/S0007123422000631.")`
-**One of them changes a conclusion of the article.** Entry 3 withdraws the claim that the effects
+**Two of them change what the article concludes.** Entry 3 withdraws the claim that the effects
 of fact-checks remain detectable more than two weeks after exposure. The pooled Wave 3 effect is
 not distinguishable from zero, nor is the share of the Wave 1 effect it represents, and the only
 statistical support the article had for the claim was a cell produced by a model of the wrong
-outcome, which entry 9 corrects. The one-week finding is unaffected and stands, as does
+outcome, which entry 9 corrects. Entry 4 corrects the effects on attitudes, which a coding error
+understated by a factor of about four, and the article's descriptions of them as minuscule and
+negligible: they are small. The one-week finding is unaffected and stands, as does
 everything else the article concludes. Of the remaining entries, eight are in the reference list,
 two correct estimates the article reports, and the rest correct misprints and appendix floats. Every corrected value
 below is computed at render time from a

@@ -7,26 +7,56 @@ The effects of fact-checks observed immediately after treatment dissipate somewh
 
 On average, the effect in Wave 3 is [[50 per cent]] the magnitude of the original effect, though the smaller number of issues and subjects increases our uncertainty.
 
-Over time, the effects [[attenuate, but they remain detectable. The effects of fact-checks persisted at 66 per cent the original magnitude after one week and at 50 per cent after more than two weeks]].","We show that [[48.9 per cent]] of the initial effect of fact-checks on factual beliefs is still detectable one week after initial [[exposure. More than two weeks after exposure the estimate is 34.3 per cent, which this study cannot distinguish from zero]].
+Over time, the effects [[attenuate, but they remain detectable. The effects of fact-checks persisted at 66 per cent the original magnitude after one week and at 50 per cent after more than two weeks]].","We show that [[48.9 per cent]] of the initial effect of fact-checks on factual beliefs is still detectable one week after initial [[exposure. More than two weeks after exposure the estimate is 34.3 per cent and no longer statistically significant]].
 
 The effects of fact-checks observed immediately after treatment dissipate somewhat from Wave 1 to Wave 2, on average, at [[48.9 per cent]] of the initial magnitude.
 
-On average, the effect in Wave 3 is [[34.3 per cent the magnitude of the original effect, though neither that share nor the pooled Wave 3 effect itself is distinguishable from zero, and only one of the six issues has a Wave 3 effect that is]].
+On average, the effect in Wave 3 is [[34.3 per cent the magnitude of the original effect, but neither this ratio nor the average Wave 3 effect can be distinguished from zero. Only one of the six issues shows a detectable effect at Wave 3]].
 
-Over time, the effects [[attenuate. They remain detectable one week after exposure, at 48.9 per cent of the original magnitude. The Wave 3 estimate, more than two weeks after exposure, is 34.3 per cent of the original magnitude and is not distinguishable from zero]].","THIS ENTRY CHANGES A CONCLUSION OF THE ARTICLE, and it is the only one that does. The article reports that the effects of fact-checks remain detectable more than two weeks after exposure. These data cannot show that they do. The pooled Wave 3 effect is -4.36 (3.67) [-11.55, 2.82] and the share of the Wave 1 effect it represents is 0.34 (0.21) [-0.07, 0.76]; neither is distinguishable from zero. The one-week claim is unaffected and stands.
+Over time, the effects [[attenuate. They remain detectable one week after exposure, at 48.9 per cent of the original magnitude. The Wave 3 estimate, more than two weeks after exposure, is 34.3 per cent of the original magnitude and is not distinguishable from zero]].","THIS ENTRY CHANGES A CONCLUSION OF THE ARTICLE. The article reports that the effects of fact-checks remain detectable more than two weeks after exposure. These data cannot show that they do. The pooled Wave 3 effect is -4.36 (3.67) [-11.55, 2.82] and the share of the Wave 1 effect it represents is 0.34 (0.21) [-0.07, 0.76]; neither is distinguishable from zero. The one-week claim is unaffected and stands.
 
 The magnitude and the detection claim have the same cause, which is entry 9. The deposited three-wave models fitted with covariates regress the wrong outcomes, so the ratio behind appendix Table 7's 0.43 instruments the Wave 2 outcome rather than the Wave 3 outcome. That cell carried a significance marker and its interval excluded zero, and it was the only statistical support anywhere in the article for the two-week claim; the unadjusted table beside it already reported 0.39 with an interval spanning zero, and the two published tables therefore disagreed with each other. Refitted on Wave 3, the random-effects pool is 34.3 per cent with covariates and 38.9 per cent without them, and neither is significant.
 
 The per-issue pattern shows what the pooled estimate averages over. Of the six issues fielded across three waves, five had a Wave 1 effect distinguishable from zero and one still has one at Wave 3: ""Trump said 'Good' to children's separation"", whose effect barely decays at all. The pooled 34.3 per cent is an average over that one issue and five whose Wave 3 effects cannot be distinguished from zero, two of them with point estimates of the wrong sign. What these data support is that one correction survived more than two weeks intact; for the rest, the Wave 3 estimates are too imprecise to say whether their effects did.",art_intro_persist_w2;art_intro_persist_w3;res_persist_w2_precise;res_persist_w3_precise;disc_persist_w2;disc_persist_w3,48.9;34.3;48.9;34.3;48.9;34.3,TRUE
-4,quantity,pipeline,full,The attitude effects are attenuated by a filter that does not filter,pp. 1329 and 1338,"the effects of fact-checks and misinformation on subsequent attitudes are [[smaller than one-quarter of a point]]
+4,quantity,pipeline,full,The attitude effects are attenuated by a filter that does not filter,"abstract and pp. 1329, 1336, 1338, and 1339","effects on attitudes are [[minuscule]]
 
-each [[smaller than half a point]]","the effects of fact-checks and misinformation on subsequent attitudes are [[0.80 of a point and 0.74 of a point respectively]]
+have [[very small]] effects on attitudes toward politicians and political organizations
 
-[[-0.74 and 0.80 points]]","Both sentences describe the pooled effects on the feeling thermometers of the people and institutions the claims are about. The deposit's loop over those targets subsets with filter(all_panels_long, fc == fc, topic_short_2 == topic_short_2), where each bare name resolves to the column rather than to the loop variable that shadows it, so both conditions compare a column with itself and neither subsets anything. Every target model is therefore fitted on all eight panels pooled, including respondents never shown the claim, which dilutes each estimate toward zero and understates its standard error. The loop extracts those two values one row at a time in order to subset, so the intent is not in doubt.
+the effects of fact-checks and misinformation on subsequent attitudes are [[smaller than one-quarter of a point]]
+
+both fact-checks and misinformation had [[extremely limited influence]] on related attitudes
+
+each [[smaller than half a point]]
+
+[[While the effects were]] in the expected direction, with fact-checks making respondents more positive and misinformation more negative, [[the effects were very small]]
+
+even as corrections [[durably improve]] accuracy, they [[have, at best, minor]] effects on downstream political attitudes
+
+the effect of misinformation on related attitudes is [[tiny]]
+
+The effects of misinformation and corrections on attitudes were [[negligible]]","effects on attitudes are [[small]]
+
+have [[small]] effects on attitudes toward politicians and political organizations
+
+the effects of fact-checks and misinformation on subsequent attitudes are [[0.80 of a point and -0.74 of a point respectively]]
+
+both fact-checks and misinformation had [[small effects]] on related attitudes
+
+[[-0.74 and 0.80 points]]
+
+[[The effects were]] in the expected direction, with fact-checks making respondents more positive and misinformation more negative, [[and they were small]]
+
+even as corrections [[improve]] accuracy, they [[have small]] effects on downstream political attitudes
+
+the effect of misinformation on related attitudes is [[small]]
+
+The effects of misinformation and corrections on attitudes were [[small]]","Both sentences describe the pooled effects on the feeling thermometers of the people and institutions the claims are about. The deposit's loop over those targets subsets with filter(all_panels_long, fc == fc, topic_short_2 == topic_short_2), where each bare name resolves to the column rather than to the loop variable that shadows it, so both conditions compare a column with itself and neither subsets anything. Every target model is therefore fitted on all eight panels pooled, including respondents never shown the claim, which dilutes each estimate toward zero and understates its standard error. The loop extracts those two values one row at a time in order to subset, so the intent is not in doubt.
 
 Fitting the models on the sample the loop intends gives a correction effect of 0.80 points (SE 0.36) and a misinformation effect of -0.74 points (SE 0.31), both significant at the 5 per cent level, against published estimates near 0.2. An independent audit prepared for Ethan Porter in June 2026 recomputed these from the deposited data and reached the same two figures to three decimal places.
 
-The article's qualitative claim survives and its magnitude does not. Facts still move beliefs far more than they move attitudes, by a factor of roughly thirteen rather than the fifty-five the published figures imply. This is the only entry in this note that changes a reported effect rather than a misprint.",art_intro_attitudes_quarter;res_attitudes_half,0;0,FALSE
+The article described these effects as ""minuscule"", ""extremely limited"", ""tiny"", and ""negligible"". Those descriptions were too strong, and the sentences above replace them. The corrected effects are small, not negligible: the pooled estimates are under one point, but the estimates among Democrats and independents exceed one point in magnitude. The effects remain much larger on beliefs than on attitudes. The pooled effect of fact-checks on beliefs (10.5 points) is about thirteen times their effect on attitudes, and the pooled effect of misinformation on beliefs (4.3 points) is about six times its effect on attitudes.
+
+Figure 6 plots the same fits and printed -0.19 and 0.18 as its pooled averages. Every point and average in the figure changes, overall and by party.",art_intro_attitudes_quarter;res_attitudes_half,0;0,FALSE
 5,float,pipeline,full,Two appendix floats carry the same number,app.,"[[Table 1:]] Sample composition by panel.
 
 [[Table 1:]] Average treatment effects at Wave 1 among all subjects","the sample composition table on appendix page 3 and the Wave 1 average treatment effect table on appendix page 15 are two different floats, and both are captioned [[Table 1]]. The regression tables that follow are numbered 1 through 7 and the two tables of appendix section 7 are numbered 8 and 9, so the appendix's table numbering runs 1, 1, 2, 3, 4, 5, 6, 7, 8, 9. A reader citing ""appendix Table 1"" cannot be understood.",,app_duplicate_table_1,NA,NA
