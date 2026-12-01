@@ -22,3 +22,6 @@ report/maintained/
 # The remastered edition is not public. Alex, 2026-08-10: "not ready for the
 # remasters to be public." See claude_control/protocols/remaster.md.
 remaster/
+
+# Rendering README.qmd writes the report here too; the tracked copy is report/.
+/coppock_etal_2023_report.pdf
