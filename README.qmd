@@ -6,6 +6,15 @@ format:
     toc: true
   pdf:
     output-file: coppock_etal_2023_report.pdf
+    # Long file names in inline code have no break points, so they ran past the margin:
+    # allow a line break after every underscore, and let URLs break anywhere.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
+        \usepackage{etoolbox}
+        \AtBeginEnvironment{verbatim}{\footnotesize}
     toc: true
     number-sections: true
 ---
@@ -70,10 +79,16 @@ main <- function(label) {
   sprintf("%.1f", row$value)
 }
 
-show_table <- function(x, caption = NULL) {
+# Under Quarto every kable is a longtable, which scale_down cannot resize, so a wide
+# table gets a font size and fixed column widths (in cm) instead.
+show_table <- function(x, caption = NULL, widths = NULL, font_size = 9) {
   if (latex_out) {
-    knitr::kable(x, caption = caption, booktabs = TRUE, linesep = "") |>
-      kableExtra::kable_styling(latex_options = c("striped", "scale_down"))
+    k <- knitr::kable(x, caption = caption, booktabs = TRUE, linesep = "") |>
+      kableExtra::kable_styling(latex_options = "striped", font_size = font_size)
+    for (i in seq_along(widths)) {
+      k <- kableExtra::column_spec(k, i, width = paste0(widths[i], "cm"))
+    }
+    k
   } else {
     knitr::kable(x, caption = caption)
   }
@@ -201,7 +216,7 @@ fit_check |>
     `estimates disagree` = sum(max_abs_difference_estimate >= 1e-9, na.rm = TRUE),
     `cells missing on one side` = sum(cells_missing_on_one_side)
   ) |>
-  show_table(caption = "Deposited model objects against a refit from the deposited data.")
+  show_table(widths = c(2, 3.5, 3.5, 3.5), font_size = 8, caption = "Deposited model objects against a refit from the deposited data.")
 ```
 
 ```{r}
@@ -212,7 +227,7 @@ fit_check |>
   select(object, rows_deposited, rows_rewrite,
          estimate = max_abs_difference_estimate,
          archive_specification = max_abs_difference_estimate_archive_spec) |>
-  show_table(caption = "The objects where the refit and the deposit disagree, and what the deposit's own specification gives.")
+  show_table(widths = c(4.5, 2.2, 2.2, 2.2, 3), font_size = 8, caption = "The objects where the refit and the deposit disagree, and what the deposit's own specification gives.")
 ```
 
 The `archive_specification` column is the same comparison run under the deposit's own model
@@ -415,7 +430,7 @@ coverage |>
          `reproduced by rewrite` = reproduced_by_rewrite,
          `reproduced by archive` = reproduced_by_archive, plotted,
          `plotted, reproduced` = plotted_reproduced) |>
-  show_table(caption = "Coverage per published float. Printed numbers are what a float puts on its own face, and covered counts those laid against an instrument; plotted is what a figure draws.")
+  show_table(widths = c(2.8, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5), font_size = 8, caption = "Coverage per published float. Printed numbers are what a float puts on its own face, and covered counts those laid against an instrument; plotted is what a figure draws.")
 ```
 
 Seven of the appendix's floats and two of the article's print no numbers at all. For those the
